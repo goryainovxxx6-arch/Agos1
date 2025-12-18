@@ -1,7 +1,7 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <math.h>
 #include "cos_taylor.h"
-
+// вычесление косинуса
 double my_cos(double x, double epsilon) {
     
     double pi = 3.14159265358979323846;
@@ -11,7 +11,7 @@ double my_cos(double x, double epsilon) {
     double result = 0.0;   
     int n = 0;             
 
-
+    // Ряд Тейлора
     while (fabs(term) > epsilon) {
         result += term;
         n++;
@@ -24,7 +24,7 @@ double my_cos(double x, double epsilon) {
 
 
 int test_my_cos(void) {
- 
+ // Тестирование
     struct TestCase {
         double x;
         double epsilon;
@@ -58,7 +58,7 @@ int test_my_cos(void) {
 
     printf("Запуск тестов my_cos()...\n");
     printf("===========================\n");
-
+    // проверка
     for (int i = 0; i < num_tests; i++) {
         double calculated = my_cos(tests[i].x, tests[i].epsilon);
         double error = fabs(calculated - tests[i].expected);
@@ -83,7 +83,7 @@ int test_my_cos(void) {
     printf("===========================\n");
     printf("Итог: %d/%d тестов пройдено\n", passed_tests, num_tests);
     printf("===========================\n");
-
+    // неверный тест
     printf("Заведомо неверный тест (должен завершиться ошибкой):\n");
     double wrong_calc = my_cos(0.0, 0.000001);
     if (fabs(wrong_calc - 0.0) < 0.000001) { 
